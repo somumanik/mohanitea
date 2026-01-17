@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>M Mohani Tea - Premium Quality Tea</title>
+</head>
+<body class="bg-white">
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-amber-700">🍵 M Mohani Tea</div>
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="text-gray-700 hover:text-amber-700 transition">Home</a>
+                <a href="about.html" class="text-gray-700 hover:text-amber-700 transition">About Us</a>
+                <a href="product.html" class="text-gray-700 hover:text-amber-700 transition">Our Teas</a>
+                <a href="contact.html" class="text-gray-700 hover:text-amber-700 transition">Contact Us</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+                <button id="menuBtn" class="text-gray-700 text-2xl">☰</button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <a href="index.html" class="block px-4 py-2 text-gray-700 hover:bg-amber-50">Home</a>
+            <a href="about.html" class="block px-4 py-2 text-gray-700 hover:bg-amber-50">About Us</a>
+            <a href="product.html" class="block px-4 py-2 text-gray-700 hover:bg-amber-50">Our Teas</a>
+            <a href="contact.html" class="block px-4 py-2 text-gray-700 hover:bg-amber-50">Contact Us</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Carousel: बड़ा rotating slideshow -->
+    <!-- relative: position के लिए, overflow-hidden: extra content को छिपा दो, h-96: phone की height, md:h-[500px]: tablet+ की height -->
+    <section class="relative overflow-hidden h-96 md:h-[500px]">
+        <!-- Carousel Container: सभी slides को एक जगह रखो -->
+        <!-- relative: children को relative position दो, w-full h-full: पूरी width और height, flex: items को एक line में रखो -->
+        <div class="carousel-container relative w-full h-full flex">
+            <!-- Slide 1: पहला slide -->
+            <!-- absolute: पूरी जगह भरो, opacity-100: पूरी दिखाई, opacity-0 (अन्य slides में): छिपी, transition-opacity duration-1000: 1 second में बदलो -->
+            <div class="carousel-slide absolute w-full h-full transition-opacity duration-1000 opacity-100" style="background: linear-gradient(135deg, #7cb342 0%, #558b2f 100%);">
+                <!-- flex items-center justify-center: बीच में रखो, h-full: पूरी height, text-center: बीच में text -->
+                <div class="flex items-center justify-center h-full text-center text-white px-4">
+                    <div>
+                        <!-- text-5xl: बहुत बड़ा, md:text-6xl: tablet+ पर और भी बड़ा, font-bold: गहरा, mb-4: नीचे gap -->
+                        <h1 class="text-5xl md:text-6xl font-bold mb-4">🍵 M Mohani Premium Tea</h1>
+                        <p class="text-xl md:text-2xl mb-8">Finest Quality Tea from Around the World</p>
+                        <!-- bg-white: सफेद बटन, text-amber-700: भूरा text, px-8 py-3: बड़ा padding, rounded-lg: corners मुड़े हुए, hover:bg-gray-100: mouse hover पर हल्का भूरा, inline-block: width अपने आप adjust हो -->
+                        <a href="product.html" class="bg-white text-amber-700 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition inline-block">Explore Our Teas</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="carousel-slide absolute w-full h-full transition-opacity duration-1000 opacity-0" style="background: linear-gradient(135deg, #8b5a3c 0%, #6d4c41 100%);">
+                <div class="flex items-center justify-center h-full text-center text-white px-4">
+                    <div>
+                        <h1 class="text-5xl md:text-6xl font-bold mb-4">🍃 Black Tea Collection</h1>
+                        <p class="text-xl md:text-2xl mb-8">Bold & Rich Flavors from Finest Regions</p>
+                        <a href="product.html" class="bg-white text-amber-700 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition inline-block">View All Teas</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="carousel-slide absolute w-full h-full transition-opacity duration-1000 opacity-0" style="background: linear-gradient(135deg, #ce93d8 0%, #ab47bc 100%);">
+                <div class="flex items-center justify-center h-full text-center text-white px-4">
+                    <div>
+                        <h1 class="text-5xl md:text-6xl font-bold mb-4">🌿 Herbal & Wellness</h1>
+                        <p class="text-xl md:text-2xl mb-8">Natural Blends for Your Health & Happiness</p>
+                        <a href="product.html" class="bg-white text-amber-700 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition inline-block">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carousel Controls: slide के नीचे dots -->
+            <!-- absolute bottom-4: सबसे नीचे, left-1/2 transform -translate-x-1/2: बीच में रखो, flex gap-2: dots को एक दूसरे के पास रखो -->
+            <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2 z-10">
+                <!-- carousel-dot: JavaScript से manage करने के लिए class, w-3 h-3: छोटे गोल dots, rounded-full: गोल बनाओ, bg-white: सफेद, opacity-100/50: bright या fade, cursor-pointer: pointer जैसा cursor -->
+                <button class="carousel-dot w-3 h-3 rounded-full bg-white opacity-100 transition-opacity duration-300 cursor-pointer" data-slide="0"></button>
+                <button class="carousel-dot w-3 h-3 rounded-full bg-white opacity-50 transition-opacity duration-300 cursor-pointer" data-slide="1"></button>
+                <button class="carousel-dot w-3 h-3 rounded-full bg-white opacity-50 transition-opacity duration-300 cursor-pointer" data-slide="2"></button>
+            </div>
+
+            <!-- Navigation Arrows: slides को बदलने के लिए बटन -->
+            <!-- absolute left-4: बाईं तरफ, top-1/2 transform -translate-y-1/2: बीच में height के लिए, bg-white bg-opacity-50: आधा transparent सफेद, hover:bg-opacity-75: mouse hover पर ज्यादा दिखे, p-2 rounded-full: गोल बटन -->
+            <button class="carousel-prev absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-50 hover:bg-opacity-75 text-amber-700 p-2 rounded-full z-10 transition-all">❮</button>
+            <button class="carousel-next absolute right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-50 hover:bg-opacity-75 text-amber-700 p-2 rounded-full z-10 transition-all">❯</button>
+        </div>
+    </section>
+
+    <!-- Features Section: क्यों हमें चुनें यह बताता है -->
+    <!-- py-16: ऊपर नीचे बड़ी padding, bg-gray-50: हल्का भूरा background -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <!-- text-3xl: बहुत बड़ा, font-bold: गहरा, text-center: बीच में, mb-12: नीचे बड़ी gap -->
+            <h2 class="text-3xl font-bold text-center mb-12">Why Choose M Mohani Tea</h2>
+            <!-- grid grid-cols-1: phone पर 1 column, md:grid-cols-3: tablet+ पर 3 columns, gap-8: दोनों के बीच gap -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature Card 1 -->
+                <!-- bg-white: सफेद, p-8: सभी तरफ padding, rounded-lg: corners मुड़े हुए, shadow-md: हल्की shadow, hover:shadow-lg: mouse hover पर गहरी shadow, transition: smooth animation, overflow-hidden: extra content को छिपा दो -->
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-lg transition overflow-hidden">
+                    <!-- w-full h-48: image की width और height, object-cover: image को crop करके भरो, rounded-lg: corners मुड़े हुए, mb-4: नीचे gap -->
+                    <img src="images/green-tea.svg" alt="Pure & Organic" class="w-full h-48 object-cover rounded-lg mb-4">
+                    <!-- text-4xl: बहुत बड़ा emoji, mb-4: नीचे gap -->
+                    <div class="text-4xl mb-4">✓</div>
+                    <h3 class="text-xl font-bold mb-2">100% Pure & Organic</h3>
+                    <!-- text-gray-600: हल्का भूरा text -->
+                    <p class="text-gray-600">All our teas are sourced from the finest gardens, free from chemicals and preservatives.</p>
+                </div>
+                
+                <!-- Feature Card 2 -->
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-lg transition overflow-hidden">
+                    <img src="images/black-tea.svg" alt="Fresh & Aromatic" class="w-full h-48 object-cover rounded-lg mb-4">
+                    <div class="text-4xl mb-4">🌿</div>
+                    <h3 class="text-xl font-bold mb-2">Fresh & Aromatic</h3>
+                    <p class="text-gray-600">Freshly harvested and carefully processed to preserve natural flavors and aromas.</p>
+                </div>
+                
+                <!-- Feature Card 3 -->
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-lg transition overflow-hidden">
+                    <img src="images/herbal-tea.svg" alt="Expert Selection" class="w-full h-48 object-cover rounded-lg mb-4">
+                    <div class="text-4xl mb-4">⭐</div>
+                    <h3 class="text-xl font-bold mb-2">Expert Selection</h3>
+                    <p class="text-gray-600">Curated by tea experts with over 20 years of experience in the tea industry.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODIFICATION: Added Statistics Section (Shows company achievements) -->
+    <section class="bg-gradient-to-r from-amber-700 via-amber-600 to-amber-700 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+                <div class="transform hover:scale-105 transition-transform duration-300">
+                    <div class="text-5xl font-bold mb-2">50K+</div>
+                    <p class="text-lg">Happy Customers</p>
+                </div>
+                <div class="transform hover:scale-105 transition-transform duration-300">
+                    <div class="text-5xl font-bold mb-2">25+</div>
+                    <p class="text-lg">Tea Varieties</p>
+                </div>
+                <div class="transform hover:scale-105 transition-transform duration-300">
+                    <div class="text-5xl font-bold mb-2">100%</div>
+                    <p class="text-lg">Organic & Pure</p>
+                </div>
+                <div class="transform hover:scale-105 transition-transform duration-300">
+                    <div class="text-5xl font-bold mb-2">15+</div>
+                    <p class="text-lg">Years Experience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODIFICATION: Added Featured Products Section (Highlights best sellers) -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">✨ Featured Best Sellers ✨</h2>
+            <p class="text-center text-gray-600 mb-12">Our most loved teas by customers</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Featured Product 1 -->
+                <div class="group bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="relative overflow-hidden h-56">
+                        <img src="images/green-tea.svg" alt="Green Tea" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">⭐ BEST SELLER</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-amber-700">Premium Green Tea</h3>
+                        <div class="flex items-center mb-3">
+                            <span class="text-yellow-400">★★★★★</span>
+                            <span class="text-gray-600 text-sm ml-2">(4.9/5 - 324 reviews)</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Fresh and aromatic with powerful antioxidants</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-amber-700">₹299</span>
+                            <button class="bg-amber-700 text-white px-4 py-2 rounded-lg hover:bg-amber-800 transition">Add</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Product 2 -->
+                <div class="group bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="relative overflow-hidden h-56">
+                        <img src="images/black-tea.svg" alt="Black Tea" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">⭐ BEST SELLER</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-amber-700">Assam Black Tea</h3>
+                        <div class="flex items-center mb-3">
+                            <span class="text-yellow-400">★★★★★</span>
+                            <span class="text-gray-600 text-sm ml-2">(4.8/5 - 412 reviews)</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Bold and robust flavor from finest Assam gardens</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-amber-700">₹349</span>
+                            <button class="bg-amber-700 text-white px-4 py-2 rounded-lg hover:bg-amber-800 transition">Add</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Product 3 -->
+                <div class="group bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="relative overflow-hidden h-56">
+                        <img src="images/herbal-tea.svg" alt="Herbal Tea" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">⭐ BEST SELLER</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-amber-700">Chamomile Blend</h3>
+                        <div class="flex items-center mb-3">
+                            <span class="text-yellow-400">★★★★☆</span>
+                            <span class="text-gray-600 text-sm ml-2">(4.7/5 - 289 reviews)</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Calming and perfect for relaxation & sleep</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-amber-700">₹249</span>
+                            <button class="bg-amber-700 text-white px-4 py-2 rounded-lg hover:bg-amber-800 transition">Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODIFICATION: Added Testimonials Section (Customer reviews and trust building) -->
+    <section class="py-16 bg-gradient-to-b from-gray-50 to-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">💬 What Our Customers Say</h2>
+            <p class="text-center text-gray-600 mb-12">Trusted by tea lovers across the country</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 border-l-4 border-amber-700">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center text-white font-bold mr-4">RS</div>
+                        <div>
+                            <p class="font-bold">Rajesh Singh</p>
+                            <p class="text-gray-600 text-sm">Delhi</p>
+                        </div>
+                    </div>
+                    <div class="text-yellow-400 mb-2">★★★★★</div>
+                    <p class="text-gray-700">"Absolutely love the quality! The green tea tastes so fresh. Been ordering for 6 months now and never disappointed. Highly recommended!"</p>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 border-l-4 border-amber-700">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-rose-400 to-rose-600 rounded-full flex items-center justify-center text-white font-bold mr-4">PM</div>
+                        <div>
+                            <p class="font-bold">Priya Malhotra</p>
+                            <p class="text-gray-600 text-sm">Mumbai</p>
+                        </div>
+                    </div>
+                    <div class="text-yellow-400 mb-2">★★★★★</div>
+                    <p class="text-gray-700">"M Mohani tea has become my daily ritual. The customer service is excellent and delivery is always on time. Worth every penny!"</p>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 border-l-4 border-amber-700">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-4">AK</div>
+                        <div>
+                            <p class="font-bold">Amit Kumar</p>
+                            <p class="text-gray-600 text-sm">Bangalore</p>
+                        </div>
+                    </div>
+                    <div class="text-yellow-400 mb-2">★★★★☆</div>
+                    <p class="text-gray-700">"Great variety of teas to choose from. The Darjeeling oolong is exceptional. Definitely going to try more flavors!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODIFICATION: Added Newsletter Subscription Section (Email marketing engagement) -->
+    <section class="bg-gradient-to-r from-amber-600 to-amber-700 text-white py-16">
+        <div class="max-w-2xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">📧 Get Exclusive Tea Offers</h2>
+            <p class="text-lg mb-8">Subscribe to our newsletter and get 20% off on your first order!</p>
+            <form class="flex flex-col md:flex-row gap-4" id="newsletterForm">
+                <input 
+                    type="email" 
+                    placeholder="Enter your email" 
+                    required 
+                    class="flex-1 px-6 py-3 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                >
+                <button 
+                    type="submit" 
+                    class="bg-white text-amber-700 px-8 py-3 rounded-lg font-bold hover:bg-gray-100 transition duration-300"
+                >
+                    Subscribe
+                </button>
+            </form>
+            <div id="newsletterSuccess" class="hidden mt-4 p-4 bg-green-100 text-green-800 rounded-lg">
+                ✓ Thank you! Check your email for the coupon code.
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="bg-gradient-to-r from-amber-800 to-amber-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">Ready to Taste Premium Tea?</h2>
+            <p class="text-lg mb-8">Order today and experience the finest tea blends from around the world.</p>
+            <a href="contact.html" class="bg-white text-amber-700 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition inline-block transform hover:scale-105">Order Now</a>
+        </div>
+    </section>
+
+    <!-- MODIFICATION: Enhanced Footer Design (Better organized and more beautiful) -->
+    <footer class="bg-gradient-to-b from-gray-900 to-black text-white py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- Footer Column 1 -->
+                <div>
+                    <h4 class="font-bold mb-4 text-amber-400">🍵 About</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="about.html" class="hover:text-amber-400 transition">About M Mohani</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition">Our Story</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition">Tea Sources</a></li>
+                    </ul>
+                </div>
+                <!-- Footer Column 2 -->
+                <div>
+                    <h4 class="font-bold mb-4 text-amber-400">🌿 Teas</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="product.html" class="hover:text-amber-400 transition">All Teas</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition">Green Tea</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition">Black Tea</a></li>
+                    </ul>
+                </div>
+                <!-- Footer Column 3 -->
+                <div>
+                    <h4 class="font-bold mb-4 text-amber-400">📞 Support</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="contact.html" class="hover:text-amber-400 transition">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition">Brewing Guide</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition">Shipping Info</a></li>
+                    </ul>
+                </div>
+                <!-- Footer Column 4 -->
+                <div>
+                    <h4 class="font-bold mb-4 text-amber-400">📱 Follow Us</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-amber-400 transition">👍 Facebook</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition">📸 Instagram</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition">🐦 Twitter</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-400">
+                <p>&copy; 2026 M Mohani Tea. All rights reserved. | Made with ❤️ for tea lovers</p>
+                <p class="mt-4 text-sm">✓ 100% Organic • ✓ Free Shipping • ✓ 30-Day Money Back Guarantee</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('menuBtn').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // Carousel Functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.style.opacity = '0');
+            dots.forEach(dot => dot.style.opacity = '0.5');
+            
+            slides[n].style.opacity = '1';
+            dots[n].style.opacity = '1';
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        // Auto slide every 5 seconds
+        setInterval(nextSlide, 5000);
+
+        // Dot Click
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentSlide = index;
+                showSlide(currentSlide);
+            });
+        });
+
+        // Arrow Click
+        document.querySelector('.carousel-prev').addEventListener('click', prevSlide);
+        document.querySelector('.carousel-next').addEventListener('click', nextSlide);
+
+        // MODIFICATION: Newsletter Form Handler (Email subscription with validation)
+        document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            // Show success message
+            document.getElementById('newsletterSuccess').classList.remove('hidden');
+            // Reset form
+            this.reset();
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                document.getElementById('newsletterSuccess').classList.add('hidden');
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

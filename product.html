@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>M Mohani Tea - Our Teas</title>
+</head>
+<body class="bg-white">
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-amber-700">🍵 M Mohani Tea</div>
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="text-gray-700 hover:text-amber-700 transition">Home</a>
+                <a href="about.html" class="text-gray-700 hover:text-amber-700 transition">About Us</a>
+                <a href="product.html" class="text-gray-700 hover:text-amber-700 transition font-bold">Our Teas</a>
+                <a href="contact.html" class="text-gray-700 hover:text-amber-700 transition">Contact Us</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+                <button id="menuBtn" class="text-gray-700 text-2xl">☰</button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <a href="index.html" class="block px-4 py-2 text-gray-700 hover:bg-amber-50">Home</a>
+            <a href="about.html" class="block px-4 py-2 text-gray-700 hover:bg-amber-50">About Us</a>
+            <a href="product.html" class="block px-4 py-2 text-gray-700 hover:bg-amber-50 font-bold">Our Teas</a>
+            <a href="contact.html" class="block px-4 py-2 text-gray-700 hover:bg-amber-50">Contact Us</a>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="bg-gradient-to-r from-amber-700 to-amber-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4">
+            <h1 class="text-4xl font-bold">🍵 Our Premium Tea Collection</h1>
+            <p class="text-lg mt-2">Discover the finest teas from around the world</p>
+        </div>
+    </section>
+
+    <!-- Filters Section - MODIFICATION: Better styling with icons and smooth transitions -->
+    <section class="bg-gradient-to-r from-gray-50 to-gray-100 py-12 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row gap-6 items-center justify-between">
+                <div>
+                    <h3 class="font-bold text-gray-800 text-lg">🔍 Filter by Type:</h3>
+                </div>
+                <div class="flex flex-wrap gap-3 justify-center md:justify-end">
+                    <button class="filter-btn px-6 py-3 bg-amber-700 text-white rounded-lg hover:bg-amber-800 transition duration-300 transform hover:scale-105 shadow-md font-semibold" data-filter="all">All Teas</button>
+                    <button class="filter-btn px-6 py-3 bg-white text-amber-700 border-2 border-amber-700 rounded-lg hover:bg-amber-50 transition duration-300 transform hover:scale-105 shadow-md font-semibold" data-filter="green">🌿 Green Tea</button>
+                    <button class="filter-btn px-6 py-3 bg-white text-amber-700 border-2 border-amber-700 rounded-lg hover:bg-amber-50 transition duration-300 transform hover:scale-105 shadow-md font-semibold" data-filter="black">🖤 Black Tea</button>
+                    <button class="filter-btn px-6 py-3 bg-white text-amber-700 border-2 border-amber-700 rounded-lg hover:bg-amber-50 transition duration-300 transform hover:scale-105 shadow-md font-semibold" data-filter="herbal">🌸 Herbal</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product Card 1 -->
+                <div class="product-card bg-white rounded-lg shadow-md hover:shadow-2xl transition overflow-hidden transform hover:-translate-y-2 group" data-category="green">
+                    <div class="relative overflow-hidden">
+                        <img src="images/green-tea.svg" alt="Green Tea" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-3 right-3 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold">🌿 ORGANIC</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Premium Green Tea</h3>
+                        <div class="flex items-center mb-2">
+                            <span class="text-yellow-400 text-sm">★★★★★</span>
+                            <span class="text-gray-600 text-xs ml-2">(4.9/5)</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Fresh and aromatic green tea with a delicate flavor.</p>
+                        <div class="flex justify-between items-center flex-wrap gap-2">
+                            <span class="text-2xl font-bold text-amber-700">₹299</span>
+                            <button class="bg-amber-700 text-white px-4 py-2 rounded hover:bg-amber-800 transition text-sm transform hover:scale-105">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="product-card bg-white rounded-lg shadow-md hover:shadow-2xl transition overflow-hidden transform hover:-translate-y-2 group" data-category="black">
+                    <div class="relative overflow-hidden">
+                        <img src="images/black-tea.svg" alt="Black Tea" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-3 right-3 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-bold">⭐ BESTSELLER</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Assam Black Tea</h3>
+                        <div class="flex items-center mb-2">
+                            <span class="text-yellow-400 text-sm">★★★★★</span>
+                            <span class="text-gray-600 text-xs ml-2">(4.8/5)</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Bold and robust black tea from Assam region.</p>
+                        <div class="flex justify-between items-center flex-wrap gap-2">
+                            <span class="text-2xl font-bold text-amber-700">₹349</span>
+                            <button class="bg-amber-700 text-white px-4 py-2 rounded hover:bg-amber-800 transition text-sm transform hover:scale-105">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="product-card bg-white rounded-lg shadow-md hover:shadow-2xl transition overflow-hidden transform hover:-translate-y-2 group" data-category="black">
+                    <div class="relative overflow-hidden">
+                        <img src="images/oolong-tea.svg" alt="Oolong Tea" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-3 right-3 bg-purple-500 text-white px-3 py-1 rounded-full text-xs font-bold">✨ PREMIUM</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Darjeeling Oolong</h3>
+                        <div class="flex items-center mb-2">
+                            <span class="text-yellow-400 text-sm">★★★★★</span>
+                            <span class="text-gray-600 text-xs ml-2">(4.9/5)</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Exotic oolong with floral notes and smooth taste.</p>
+                        <div class="flex justify-between items-center flex-wrap gap-2">
+                            <span class="text-2xl font-bold text-amber-700">₹399</span>
+                            <button class="bg-amber-700 text-white px-4 py-2 rounded hover:bg-amber-800 transition text-sm transform hover:scale-105">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 4 -->
+                <div class="product-card bg-white rounded-lg shadow-md hover:shadow-2xl transition overflow-hidden transform hover:-translate-y-2 group" data-category="herbal">
+                    <div class="relative overflow-hidden">
+                        <img src="images/chamomile-tea.svg" alt="Chamomile Tea" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-3 right-3 bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-bold">💤 RELAXING</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Chamomile Herbal</h3>
+                        <div class="flex items-center mb-2">
+                            <span class="text-yellow-400 text-sm">★★★★☆</span>
+                            <span class="text-gray-600 text-xs ml-2">(4.7/5)</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Calming chamomile flowers for peaceful relaxation.</p>
+                        <div class="flex justify-between items-center flex-wrap gap-2">
+                            <span class="text-2xl font-bold text-amber-700">₹249</span>
+                            <button class="bg-amber-700 text-white px-4 py-2 rounded hover:bg-amber-800 transition text-sm transform hover:scale-105">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 5 -->
+                <div class="product-card bg-white rounded-lg shadow-md hover:shadow-2xl transition overflow-hidden transform hover:-translate-y-2 group" data-category="green">
+                    <div class="relative overflow-hidden">
+                        <img src="images/jasmine-tea.svg" alt="Jasmine Green Tea" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-3 right-3 bg-pink-500 text-white px-3 py-1 rounded-full text-xs font-bold">🌸 FLORAL</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Jasmine Green Tea</h3>
+                        <div class="flex items-center mb-2">
+                            <span class="text-yellow-400 text-sm">★★★★★</span>
+                            <span class="text-gray-600 text-xs ml-2">(4.9/5)</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Green tea infused with fragrant jasmine flowers.</p>
+                        <div class="flex justify-between items-center flex-wrap gap-2">
+                            <span class="text-2xl font-bold text-amber-700">₹329</span>
+                            <button class="bg-amber-700 text-white px-4 py-2 rounded hover:bg-amber-800 transition text-sm transform hover:scale-105">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 6 -->
+                <div class="product-card bg-white rounded-lg shadow-md hover:shadow-2xl transition overflow-hidden transform hover:-translate-y-2 group" data-category="black">
+                    <div class="relative overflow-hidden">
+                        <img src="images/earl-grey-tea.svg" alt="Earl Grey Tea" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-3 right-3 bg-indigo-500 text-white px-3 py-1 rounded-full text-xs font-bold">🎩 CLASSIC</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Earl Grey Classic</h3>
+                        <div class="flex items-center mb-2">
+                            <span class="text-yellow-400 text-sm">★★★★★</span>
+                            <span class="text-gray-600 text-xs ml-2">(4.8/5)</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Classic black tea with bergamot citrus flavor.</p>
+                        <div class="flex justify-between items-center flex-wrap gap-2">
+                            <span class="text-2xl font-bold text-amber-700">₹379</span>
+                            <button class="bg-amber-700 text-white px-4 py-2 rounded hover:bg-amber-800 transition text-sm transform hover:scale-105">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 7 -->
+                <div class="product-card bg-white rounded-lg shadow-md hover:shadow-2xl transition overflow-hidden transform hover:-translate-y-2 group" data-category="herbal">
+                    <div class="relative overflow-hidden">
+                        <img src="images/mint-tea.svg" alt="Mint Tea" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-3 right-3 bg-green-600 text-white px-3 py-1 rounded-full text-xs font-bold">❄️ REFRESHING</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Mint Herbal Blend</h3>
+                        <div class="flex items-center mb-2">
+                            <span class="text-yellow-400 text-sm">★★★★☆</span>
+                            <span class="text-gray-600 text-xs ml-2">(4.6/5)</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Refreshing blend with natural mint and herbs.</p>
+                        <div class="flex justify-between items-center flex-wrap gap-2">
+                            <span class="text-2xl font-bold text-amber-700">₹279</span>
+                            <button class="bg-amber-700 text-white px-4 py-2 rounded hover:bg-amber-800 transition text-sm transform hover:scale-105">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 8 -->
+                <div class="product-card bg-white rounded-lg shadow-md hover:shadow-2xl transition overflow-hidden transform hover:-translate-y-2 group" data-category="herbal">
+                    <div class="relative overflow-hidden">
+                        <img src="images/ginger-spice-tea.svg" alt="Ginger Spice" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-3 right-3 bg-orange-500 text-white px-3 py-1 rounded-full text-xs font-bold">🔥 SPICY</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Ginger Spice Chai</h3>
+                        <div class="flex items-center mb-2">
+                            <span class="text-yellow-400 text-sm">★★★★★</span>
+                            <span class="text-gray-600 text-xs ml-2">(4.7/5)</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Warm and spicy chai blend with fresh ginger.</p>
+                        <div class="flex justify-between items-center flex-wrap gap-2">
+                            <span class="text-2xl font-bold text-amber-700">₹299</span>
+                            <button class="bg-amber-700 text-white px-4 py-2 rounded hover:bg-amber-800 transition text-sm transform hover:scale-105">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODIFICATION: Enhanced Footer Design (Better organized and more beautiful) -->
+    <footer class="bg-gradient-to-b from-gray-900 to-black text-white py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- Footer Column 1 -->
+                <div>
+                    <h4 class="font-bold mb-4 text-amber-400">🍵 About</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="about.html" class="hover:text-amber-400 transition">About M Mohani</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition">Our Story</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition">Tea Sources</a></li>
+                    </ul>
+                </div>
+                <!-- Footer Column 2 -->
+                <div>
+                    <h4 class="font-bold mb-4 text-amber-400">🌿 Teas</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="product.html" class="hover:text-amber-400 transition">All Teas</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition">Green Tea</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition">Black Tea</a></li>
+                    </ul>
+                </div>
+                <!-- Footer Column 3 -->
+                <div>
+                    <h4 class="font-bold mb-4 text-amber-400">📞 Support</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="contact.html" class="hover:text-amber-400 transition">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition">Brewing Guide</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition">Shipping Info</a></li>
+                    </ul>
+                </div>
+                <!-- Footer Column 4 -->
+                <div>
+                    <h4 class="font-bold mb-4 text-amber-400">📱 Follow Us</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-amber-400 transition">👍 Facebook</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition">📸 Instagram</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition">🐦 Twitter</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-400">
+                <p>&copy; 2026 M Mohani Tea. All rights reserved. | Made with ❤️ for tea lovers</p>
+                <p class="mt-4 text-sm">✓ 100% Organic • ✓ Free Shipping • ✓ 30-Day Money Back Guarantee</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('menuBtn').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // Filter Functionality - MODIFICATION: Updated button styling for new filter design
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const filter = this.dataset.filter;
+
+                // Update button styles
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-amber-700', 'text-white');
+                    b.classList.add('bg-white', 'text-amber-700', 'border-2', 'border-amber-700');
+                });
+                this.classList.remove('bg-white', 'text-amber-700', 'border-2', 'border-amber-700');
+                this.classList.add('bg-amber-700', 'text-white');
+
+                // Filter products
+                productCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                        }, 10);
+                    } else {
+                        card.style.opacity = '0';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
